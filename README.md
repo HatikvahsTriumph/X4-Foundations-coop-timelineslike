@@ -43,8 +43,8 @@ The script writes the client config (`mode=client`, `address=<host IP>`, `port=4
 
 ### 4. Start the scenario
 
-- **Host**: New Game → pick the X4MP co-op gamestart (the host entry).
-- **Client**: New Game → pick the matching second-player entry (the Player 2 variant of the same scenario).
+- **Host**: New Game → **Open World** → scroll to the bottom of the list → pick **X4MP: Break the Monopoly**
+- **Client**: New Game → **Open World** → scroll to the bottom of the list → pick **X4MP: Break the Monopoly (Player 2)**
 - Loading will hitch for a moment; **once the scene is built, you are connected.**
 
 ### Notes
