@@ -1,7 +1,7 @@
 # X4MP 0.2.6 — Co-op multiplayer mod for X4: Foundations
 
 > The goal: play co-op with a friend **scenario by scenario**, like the official *X4: Timelines* DLC.
-> Current version **0.2.6 (r66)**: two-player co-op is playable, starting with the scenario **"Break the Monopoly"** (`X4MP：打破垄断`, 196 ships).
+> Current version **0.2.6 (r66)**: two-player co-op is playable, starting with the scenario **"Break the Monopoly"** (196 ships).
 
 Unofficial fan project — not affiliated with, endorsed by or supported by Egosoft. Requires a legit copy of **X4: Foundations 9.00 (build 611726)** on both machines.
 
@@ -22,38 +22,37 @@ Unofficial fan project — not affiliated with, endorsed by or supported by Egos
 3. **Both machines must install the exact same version.** Mixed versions drop packets.
 4. The pack contains an unsigned native DLL and scripts; antivirus software may flag them heuristically — allow them or whitelist the folder.
 
-## How to play together (小蓝盾 / Radmin LAN virtual LAN)
+## How to play together (Radmin LAN)
 
 Prerequisite: both machines can run X4: Foundations 9.00 and have the same X4MP 0.2.6 installed.
 
 ### 1. Join a virtual LAN
 
-Install **Radmin LAN** (Chinese name: **小蓝盾**; the one-click script in this pack is named "小蓝盾").
-One player **creates a network**, the other player **joins** it. Each machine then gets a virtual network IP (typically `26.x.x.x`).
+Install **Radmin LAN**. One player **creates a network**, the other player **joins** it. Each machine then gets a virtual network IP (typically `26.x.x.x`).
 **The virtual IP of the player who created the network (the host) is the IP the client will enter in step 3.**
 
 ### 2. Start the host
 
-Double-click `tools\联机脚本\一键小蓝盾_VPN联机.bat` → choose **1** (I am the host).
+In the pack, open the `tools` folder and run the one-click Radmin LAN helper script (a `.bat` that asks you to choose a role; most file names in the pack are in Chinese). Choose **1** (host).
 The script writes the host config (`%TEMP%\X4MP\config.txt`: `mode=host`, `port=42069`) and launches X4 through Steam. Tell the client your virtual IP.
 
 ### 3. Start the client
 
-Run the same `一键小蓝盾_VPN联机.bat` → choose **2** (I am the client) → enter the host's virtual IP.
+Run the same helper script, choose **2** (client) and enter the host's virtual IP.
 The script writes the client config (`mode=client`, `address=<host IP>`, `port=42069`) and launches X4.
 
 ### 4. Start the scenario
 
-- **Host**: New Game → pick **`X4MP：打破垄断`** ("X4MP: Break the Monopoly")
-- **Client**: New Game → pick **`X4MP：打破垄断（玩家二）`** ("X4MP: Break the Monopoly — Player 2")
+- **Host**: New Game → pick **`X4MP: Break the Monopoly`**
+- **Client**: New Game → pick **`X4MP: Break the Monopoly (Player 2)`**
 - Loading will hitch for a moment; **once the scene is built, you are connected.**
 
 ### Notes
 
 - Allow **UDP 42069** through Windows Firewall.
 - Use a new gamestart / test save, not your normal save.
-- Scenario entries are shown in Chinese in-game even on English clients; match them by the names above.
-- The pack also includes one-click scripts for Porthole (free Steam app 4963920) — see `tools\联机脚本\一键联机脚本_使用说明.txt` — and local double-instance test scripts in `tools\双开\`.
+- Scenario titles are currently localized in-game: on both sides pick the X4MP scenario — the standard entry on the host, the player-2 entry on the client.
+- The pack also includes one-click scripts for Porthole (free Steam app 4963920) and local double-instance test scripts, both in the `tools` folder.
 
 ### What you'll see once connected
 
@@ -128,10 +127,10 @@ The client's local X4 still renders visuals, physics, effects and UI, but NPC sh
 
 | Plain words | Term in docs / source |
 |---|---|
-| Ship position and orientation | pose (位姿) |
-| A command given to a ship | order (订单) |
-| A copy of host data for the UI to read | mirror (镜像) |
-| Intercept at a function entry | hook (钩子) |
+| Ship position and orientation | pose |
+| A command given to a ship | order |
+| A copy of host data for the UI to read | mirror |
+| Intercept at a function entry | hook |
 | Native extension inside the game process | DLL (`x4mp_native.dll`) |
 | Replica of the peer's hero on a client | X4MP Ghost |
 
@@ -145,7 +144,7 @@ X4MP-0.2.6/
     x4mp_test/      test-world scripts
     x4mp_campaigns/ campaign scenario (Break the Monopoly)
   source/           DLL source x4mp_native.cpp + build.bat
-  tools/            connection scripts (小蓝盾 / Porthole one-click scripts), double-instance test, campaign editor
+  tools/            connection scripts (Radmin LAN / Porthole one-click scripts), double-instance test, campaign editor
   docs/             documents (0.2.6 summary, known bug, experiment designs, ...)
 ```
 
