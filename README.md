@@ -1,167 +1,177 @@
-# X4MP 0.2.6 — X4: Foundations 合作联机 mod
+# X4MP 0.2.6 — Co-op multiplayer mod for X4: Foundations
 
-> 想做的东西：像官方「时间线」DLC 那样，和好朋友**一关一关**地合作打关卡。
-> 当前版本 **0.2.6（r66）**：双人联机已可用，可游玩关卡 **「打破垄断」**（196 艘舰船混战）。
+> The goal: play co-op with a friend **scenario by scenario**, like the official *X4: Timelines* DLC.
+> Current version **0.2.6 (r66)**: two-player co-op is playable, starting with the scenario **"Break the Monopoly"** (`X4MP：打破垄断`, 196 ships).
 
-非官方粉丝项目，与 Egosoft 无关联、未获其背书。需要正版 **X4: Foundations 9.00（build 611726）**。
+Unofficial fan project — not affiliated with, endorsed by or supported by Egosoft. Requires a legit copy of **X4: Foundations 9.00 (build 611726)** on both machines.
 
-## 下载
+## Download
 
-- 推荐：从 [Releases](../../releases) 下载 `X4MP-0.2.6.zip`
-- 或直接下载本仓库根目录的 [`X4MP-0.2.6.zip`](X4MP-0.2.6.zip)
-- 校验：`extensions/x4mp_native/native/x4mp_native.dll` 的 MD5 为 `8a5cf3f5b0149dc762b86863113c7ea2`（r66）
+- Recommended: from [Releases](../../releases) → `X4MP-0.2.6.zip`
+- Or the [`X4MP-0.2.6.zip`](X4MP-0.2.6.zip) in this repository
+- Checksum: MD5 of `extensions/x4mp_native/native/x4mp_native.dll` is `8a5cf3f5b0149dc762b86863113c7ea2` (r66)
 
-## 安装
+## Install
 
-1. 解压 `X4MP-0.2.6.zip`。
-2. 把 `extensions` 下的四个子目录复制到你的 X4 游戏目录的 `extensions` 里：
-   - `x4mp_native`（核心：网络与原生逻辑 + UI 脚本）
-   - `x4native`（底层原生扩展框架）
-   - `x4mp_test`（测试世界脚本）
-   - `x4mp_campaigns`（战役关卡）
-   - Steam 版通常在 `...\steamapps\common\X4 Foundations\extensions\`
-3. **两台电脑必须装同一版**，混版本会丢包。
-4. 包内含未签名原生 DLL 和脚本，杀毒软件可能启发式误报，请放行或加白名单。
+1. Unzip `X4MP-0.2.6.zip`.
+2. Copy the four folders under `extensions/` into your game's `extensions/` folder (Steam: `...\steamapps\common\X4 Foundations\extensions\`):
+   - `x4mp_native` — core: network + native logic + UI scripts
+   - `x4native` — underlying native extension framework
+   - `x4mp_test` — test-world scripts
+   - `x4mp_campaigns` — campaign scenarios
+3. **Both machines must install the exact same version.** Mixed versions drop packets.
+4. The pack contains an unsigned native DLL and scripts; antivirus software may flag them heuristically — allow them or whitelist the folder.
 
-## 如何联机（小蓝盾 / Radmin LAN 等虚拟局域网）
+## How to play together (小蓝盾 / Radmin LAN virtual LAN)
 
-准备：两台电脑都能运行 X4: Foundations 9.00，并已装好同一版 X4MP 0.2.6。
+Prerequisite: both machines can run X4: Foundations 9.00 and have the same X4MP 0.2.6 installed.
 
-### 1. 组虚拟局域网（小蓝盾 / Radmin LAN 任选其一，两边用同一种）
+### 1. Join a virtual LAN
 
-- **小蓝盾**：下载安装后，一名玩家**创建网络**，另一名玩家**加入**这个网络。
-- **Radmin LAN**：同样是一方创建网络、另一方加入。
-- 组好后每台电脑会有一个虚拟局域网 IP（例如 Radmin LAN 的 `26.x.x.x`）。**创建网络那一方（主机）的虚拟 IP，就是客机接下来要填的 IP。**
+Install **Radmin LAN** (Chinese name: **小蓝盾**; the one-click script in this pack is named "小蓝盾").
+One player **creates a network**, the other player **joins** it. Each machine then gets a virtual network IP (typically `26.x.x.x`).
+**The virtual IP of the player who created the network (the host) is the IP the client will enter in step 3.**
 
-### 2. 主机启动
+### 2. Start the host
 
-双击 `tools\联机脚本\一键小蓝盾_VPN联机.bat` → 选 **1**（我是主机）。
-脚本会写入主机配置（`%TEMP%\X4MP\config.txt`，`mode=host`、`port=42069`）并通过 Steam 启动 X4；把本机的虚拟局域网 IP 告诉客机。
+Double-click `tools\联机脚本\一键小蓝盾_VPN联机.bat` → choose **1** (I am the host).
+The script writes the host config (`%TEMP%\X4MP\config.txt`: `mode=host`, `port=42069`) and launches X4 through Steam. Tell the client your virtual IP.
 
-### 3. 客机连接
+### 3. Start the client
 
-在同一个位置双击 `一键小蓝盾_VPN联机.bat` → 选 **2**（我是客机）→ 输入主机的虚拟 IP。
-脚本会写入客机配置（`mode=client`、`address=主机IP`、`port=42069`）并启动 X4。
+Run the same `一键小蓝盾_VPN联机.bat` → choose **2** (I am the client) → enter the host's virtual IP.
+The script writes the client config (`mode=client`, `address=<host IP>`, `port=42069`) and launches X4.
 
-### 4. 进入关卡
+### 4. Start the scenario
 
-- 主机：New Game → 选择 **「X4MP：打破垄断」**
-- 客机：New Game → 选择 **「X4MP：打破垄断（玩家二）」**
-- 加载时会稍微卡一下，**等场景建好就联机成功了**。
+- **Host**: New Game → pick **`X4MP：打破垄断`** ("X4MP: Break the Monopoly")
+- **Client**: New Game → pick **`X4MP：打破垄断（玩家二）`** ("X4MP: Break the Monopoly — Player 2")
+- Loading will hitch for a moment; **once the scene is built, you are connected.**
 
-### 注意
+### Notes
 
-- Windows 防火墙需放行 **UDP 42069**。
-- 建议使用新开局 / 测试存档，不要用正常存档。
-- 包内还提供 Porthole（Steam 免费 App 4963920）的一键脚本，见 `tools\联机脚本\一键联机脚本_使用说明.txt`；以及本机双开测试脚本 `tools\双开\`。
+- Allow **UDP 42069** through Windows Firewall.
+- Use a new gamestart / test save, not your normal save.
+- Scenario entries are shown in Chinese in-game even on English clients; match them by the names above.
+- The pack also includes one-click scripts for Porthole (free Steam app 4963920) — see `tools\联机脚本\一键联机脚本_使用说明.txt` — and local double-instance test scripts in `tools\双开\`.
 
-### 联上之后你能看到什么
+### What you'll see once connected
 
-- 两边进入同一场战斗：同一批船、同一场战局；谁打谁、谁死、胜负由主机裁决。
-- 客机上右键 / 面板下的命令会发给主机，由主机真实执行，再把订单状态显示回客机界面。
-- 可以传送到玩家阵营的 NPC 船上接管（主客机互斥）；旧座舰保留为普通 NPC，不会消失。
+- Both sides are in the same battle: the same ships and the same outcome — who attacks whom, who dies and who wins is decided by the host.
+- Orders you give on the client (right-click / panels) are sent to the host, really executed by the host's engine, and the order status is shown back in the client UI.
+- You can teleport onto a player-faction NPC ship to take it over (host and client are mutually exclusive); your old flagship stays behind as a normal NPC and does not disappear.
 
-## 原理介绍
+## How it works
 
-### 一句话
+### In one sentence
 
-**主机跑真实游戏，客机做傀儡演出。**
+**The host runs the real game; the client performs a puppet show.**
 
-主机运行完整的原版 X4 引擎——AI、舰船移动、战斗、订单、伤害、空间站、经济全部按原版逻辑真实计算，主机是唯一权威。
+The host runs the full vanilla X4 engine — AI, ship movement, combat, orders, damage, stations and economy are all simulated by vanilla logic. The host is the single authority.
 
-客机本地 X4 仍然运行画面、物理、特效和 UI，但客机上的 NPC 舰船被禁用 AI、不走本地订单；它们的位置、朝向、血量 / 护盾、订单显示等由主机通过网络下发，客机用原生扩展 DLL 把这些值写进客机自己的游戏对象，客机引擎负责把改写后的状态渲染出来。
+The client's local X4 still renders visuals, physics, effects and UI, but NPC ships on the client have their AI disabled and do not run local orders. Their position, orientation, hull/shield and order display are sent over the network by the host, and a native extension DLL on the client writes these values into the client's own game objects. The client engine renders the overwritten state.
 
-**不是锁步，也不是双端各自模拟。**
+**It is not lockstep, and not two sides simulating independently.**
 
-### 两边分别负责什么
+### Who does what
 
-| | 主机（Host） | 客机（Client） |
+| | Host | Client |
 |---|---|---|
-| 模拟权威 | 唯一 | 无，只表现 |
-| NPC AI / 订单 | 原版 AI 真实运行、真实下单 | 被拦截 / 禁用，不本地执行 |
-| 舰船位置 / 朝向 | 真实模拟得出 | 由主机位姿流驱动，逐帧写回 |
-| 战斗 / 伤害 / 死亡 | 真实结算、裁决 | 看主机的结果 |
-| 订单显示 | 真实订单 | 主机订单的镜像（只显示） |
-| 画面 / 物理 / 特效 / UI | 正常 | 正常 |
+| Simulation authority | Sole authority | None — presentation only |
+| NPC AI / orders | Vanilla AI runs and creates orders for real | Blocked / disabled; nothing executes locally |
+| Ship position / orientation | Result of real simulation | Driven by the host's pose stream, written back every frame |
+| Combat / damage / death | Resolved and adjudicated by the host | Follows the host's result |
+| Order display | Real orders | Mirror of the host's orders (display only) |
+| Visuals / physics / effects / UI | Normal | Normal |
 
-### 船是怎么动起来的（位姿流）
+### How ships move (pose stream)
 
-- 开局主机发送初始快照（INIT SNAP），把所有映射舰船的位置 / 朝向先发给客机。
-- 之后主机约 20 Hz 采样每艘船位姿，批量发包（每包最多 8 艘、768 字节），走不可靠通道；按 RTT / 丢包自适应降为 20 / 12.5 / 8 / 5 Hz。
-- 客机收到后经插值 / 延迟缓冲，每帧调用游戏原生定位接口把对象写回引擎状态；跨星区时用 3D 偏移预测学习 + Zone 补偿，避免跳变。
-- 位姿写回不能省：客机本地引擎仍有物理 / 默认订单，会移动船，省掉写回会导致漂移后瞬移。仅当船保持在位姿 2 米内才允许跳过（最多 1 秒重写），漂移则立即写回。
+- At scenario start the host sends an initial snapshot (INIT SNAP) with position/orientation of every mapped ship.
+- After that the host samples each ship's pose at about 20 Hz and sends batched packets (up to 8 ships / 768 bytes per packet) over an unreliable channel; it adapts to 20 / 12.5 / 8 / 5 Hz depending on RTT / packet loss.
+- The client interpolates / buffers the stream and writes the objects back into the engine state every frame through native positioning calls; across zones a 3D offset prediction + zone compensation avoids jumps.
+- Writing the pose back is mandatory: the client engine still runs physics / default orders that move ships, and skipping the write-back causes drift followed by teleporting. A ship may skip the write only while it stays within 2 m of the pose (for at most 1 second); any drift is written back immediately.
 
-### 我在客机上下的命令去哪了（意图上行）
+### Where my orders go on the client (intent uplink)
 
-1. 客机右键 / 面板的命令**不在本地执行**；Lua 中继和队列监听捕获后生成"意图"包（命令类型 + 目标 + 坐标等完整参数），发给主机。
-2. 主机还原为本机对象，用原版引擎真实创建并执行订单（`CreateOrder` / `x4mp_host_ui_order`）；批量命令分帧回放（每帧限额最多 4 条 / 8 ms）。
-3. 主机把订单状态（当前订单、目标、位置、分配等）以变更行镜像回客机 UI。
-4. 取消命令同样上行（`CancelAll`），主机真的取消。
+1. Orders given on the client (right-click / panels) **never execute locally**. Lua relay and a queue watcher capture them and build an "intent" packet (order type + target + coordinates and full parameters) that is sent to the host.
+2. The host resolves them to its own objects and creates/executes the real orders with the vanilla engine (`CreateOrder` / `x4mp_host_ui_order`); bulk commands are replayed across frames (limit: at most 4 orders per 8 ms).
+3. The host mirrors order state (current order, target, position, assignment, ...) back to the client as change rows.
+4. Cancellations travel the same way (`CancelAll`): the host really cancels.
 
-### 客机如何被变成"木偶"
+### How the client is turned into a "puppet"
 
-1. **拦单**：客机侧在 `CreateOrderInternal` 拦截外部 / AI / MD 的订单创建（仅放行 UI 显示用途、Lua 导出路径和本 DLL 内部 `order_wait` 清理）。
-2. **照摆**：主机位姿经插值与缓冲后每帧写回（原生 `SetObjectSectorPos` 等），客机不做本地决策。
-3. **只显示**：客机原版 UI 读订单 / 分配 / 位置数据时，DLL hook（如 `GetComponentData`）直接从主机镜像表回答；少量显示订单由 Lua 创建但受控（禁用 / 清理 / 复用），只显示不执行。
+1. **Block orders**: on the client, `CreateOrderInternal` rejects order creation from AI / external / mission scripts (only UI display purposes, the Lua export path and this DLL's own `order_wait` cleanup are let through).
+2. **Follow the pose**: host poses are interpolated/buffered and written back every frame (native `SetObjectSectorPos` etc.); the client makes no local decisions.
+3. **Display only**: when the vanilla client UI reads order / assignment / position data, DLL hooks (e.g. `GetComponentData`) answer straight from the host mirror table; the few display orders created by Lua are controlled (disabled / cleaned up / reused) — displayed, never executed.
 
-### 其他同步
+### Other synchronized systems
 
-- 舰船 / 空间站生命值、护盾、毁伤事件；开火、受击、对接等事件。
-- **传送接管**：原生检测英雄 UID 变化后通知对端，双方互斥；旧座舰保留转为未接管 NPC（`X4MP NPC N [SYNC]`）；冲突自动回滚。
-- **幽灵英雄**：每端为对端英雄维护一艘 `X4MP Ghost` 复制船（位置 / 朝向 / 装备显示）。
-- 贸易、站点等同步通道。
+- Ship / station hull, shield and damage events; fire, hit, docking and similar events.
+- **Teleport takeover**: the native layer detects a hero UID change and notifies the peer; host and client are mutually exclusive; the old flagship stays as an untaken-over NPC (`X4MP NPC N [SYNC]`); conflicts roll back automatically.
+- **Ghost hero**: each side keeps an `X4MP Ghost` replica of the peer's hero (position / orientation / equipment display).
+- Trade, station and other sync channels.
 
-### 网络与性能
+### Network & performance
 
-- 196 船稳态流量约 2–2.6 Mbps；虚拟局域网建议 ≥ 5 Mbps、约 400 pps、RTT 中位 < 100 ms。
-- 低帧多半不是带宽问题，而是 CPU / 日志 / 订单风暴；r65 / r66 已做日志封顶、无目标订单清理、主机 UI 意图每帧限额、stale 写预算、r65 闪现修复等优化。
+- 196 ships in steady state use about 2–2.6 Mbps; a virtual LAN should provide ≥ 5 Mbps, ~400 pps and a median RTT < 100 ms.
+- Low FPS is usually not bandwidth but CPU / logging / order storms; r65 / r66 added log caps, target-less order cleanup, a per-frame budget for host UI intents, a stale-write budget and the r65 flicker fix.
 
-### 已知限制（0.2.6）
+### Known limitations (0.2.6)
 
-- **空间站毁伤 / 销毁不同步（已知问题，未修）**：主机空间站掉血 / 爆炸比客机快；主机炸掉后客机空间站仍在；攻击舰船会因目标消失停止攻击。计划 0.2.7 第一项修复。
-- **舰队指派 / 编队层级 UI 没有**：本版不含。
-- 客机硬件基线 196 船混战约 25–35 FPS，不是 60。
-- 客机画面比主机略滞后（插值缓冲的代价）。
-- 客机地图揭开的探索雾区可能比主机大一点：只影响显示，不影响船位、订单、战斗一致性。
+- **Station damage / destruction is not in sync yet (known bug, unfixed)**: the host's stations lose hull / explode faster than the client's; after the host's station is destroyed the client's station still exists; attacking ships stop because their target is gone. Planned as the first fix in 0.2.7.
+- **Fleet assignment / fleet hierarchy UI is not available** in this version.
+- On the client's hardware baseline, a 196-ship battle runs at about 25–35 FPS, not 60.
+- The client's view lags slightly behind the host (the cost of interpolation buffering).
+- The explored-fog area on the client's map may be slightly larger than the host's: display only — it does not affect ships, orders or combat consistency.
 
-### 术语小抄
+### Glossary
 
-| 白话 | 文档 / 源码里的词 |
+| Plain words | Term in docs / source |
 |---|---|
-| 船的位置和朝向 | 位姿 |
-| 给船下的命令 | 订单 |
-| 抄一份主机数据给界面看 | 镜像 |
-| 在函数入口先截住 | 钩子（hook） |
-| 游戏进程里的原生扩展 | DLL（`x4mp_native.dll`） |
-| 客机上对端英雄的复制船 | X4MP Ghost |
+| Ship position and orientation | pose (位姿) |
+| A command given to a ship | order (订单) |
+| A copy of host data for the UI to read | mirror (镜像) |
+| Intercept at a function entry | hook (钩子) |
+| Native extension inside the game process | DLL (`x4mp_native.dll`) |
+| Replica of the peer's hero on a client | X4MP Ghost |
 
-## 包内结构（给想研究的人）
+## Package layout (for people who want to dig in)
 
 ```text
 X4MP-0.2.6/
-  extensions/       复制到 <X4 游戏目录>/extensions/
-    x4mp_native/    核心原生 DLL + UI Lua（x4mp_bridge / x4mp_order_relay / x4mp_order_mirror）
-    x4native/       底层原生扩展框架
-    x4mp_test/      测试世界脚本
-    x4mp_campaigns/ 战役关卡（打破垄断）
-  source/           DLL 源码 x4mp_native.cpp + build.bat
-  tools/            联机脚本（小蓝盾 / Porthole 一键脚本）、双开测试、战役编辑器
-  docs/             文档（0.2.6 总结、已知 bug、实验设计等）
+  extensions/       copy into <X4 game dir>/extensions/
+    x4mp_native/    core native DLL + UI Lua (x4mp_bridge / x4mp_order_relay / x4mp_order_mirror)
+    x4native/       underlying native extension framework
+    x4mp_test/      test-world scripts
+    x4mp_campaigns/ campaign scenario (Break the Monopoly)
+  source/           DLL source x4mp_native.cpp + build.bat
+  tools/            connection scripts (小蓝盾 / Porthole one-click scripts), double-instance test, campaign editor
+  docs/             documents (0.2.6 summary, known bug, experiment designs, ...)
 ```
 
-## 本版更新（0.2.6 / r66）
+## What's new in 0.2.6 (r66)
 
-- r60–r62：客机纯傀儡化；位姿批量（8 船 / 包）+ 自适应降频；跨 Zone 补偿默认开启；订单镜像只显示不执行。
-- r66：性能优化并修复 r65 引入的客机"闪现"（恢复逐帧位姿纠偏，仅 2 米内允许跳过）。
-- 运行行为：r62 运行时 + r65 / r66 性能优化；不含舰队功能（r63 / r64 已搁置）。
+- r60–r62: client turned into a pure puppet; batched pose packets (8 ships / packet) + adaptive rate; cross-zone compensation on by default; order mirroring is display-only.
+- r66: performance optimizations and a fix for the client "flicker/teleport" introduced in r65 (restored per-frame pose correction; only a ≤ 2 m deviation may skip the write).
+- Runtime behavior: r62 runtime + r65 / r66 performance work; fleet features (r63 / r64) are not included.
 
-## 旧版本
+## Legacy
 
-- 0.1.1 的安装脚本、文档与文件归档在 [`legacy/v0.1.1/`](legacy/v0.1.1/)（历史版本，不再维护）。
+- The 0.1.1 installer scripts, docs and files are archived under [`legacy/v0.1.1/`](legacy/v0.1.1/) (historical, no longer maintained).
 
-## 致谢与许可
+## Contact & bug reports
 
-- **eg3r**：X4Native 框架；Porthole 通道集成（免端口转发联机）。
-- **Egosoft**：X4: Foundations 与 modding 接口。
-- 所有参与测试的玩家。
-- 原创部分（`x4mp_*` 扩展与 `tools/`）采用 MIT 许可（见 [`LICENSE`](LICENSE)）；`x4native` 为 eg3r 的框架，权利归原作者。X4: Foundations 与游戏资源归 Egosoft 所有。非商业粉丝项目，请勿出售。
+- Email: **Gliese720@outlook.com**
+- To report a bug, please send your log file to the email above:
+  ```text
+  C:\Users\<YourUserName>\Documents\Egosoft\X4\<SteamID>\x4native\x4mp_native\x4mp_native.log
+  ```
+  `<SteamID>` is the numeric folder under `Documents\Egosoft\X4\` (your X4 player/profile ID, e.g. `470743685`).
+  Please send the log from the machine where the problem happened (the client log is especially useful; both sides' logs are best when host and client disagree), and mention which side you were (host / client) and roughly when it happened.
+
+## Credits & License
+
+- **eg3r**: the X4Native framework; Porthole tunnel integration (connect without port forwarding).
+- **Egosoft**: X4: Foundations and its modding interface.
+- Everyone who tested.
+- Original parts (the `x4mp_*` extensions and `tools/`) are released under the MIT licence (see [`LICENSE`](LICENSE)); `x4native` is eg3r's framework and remains his. X4: Foundations and all game assets belong to Egosoft. Non-commercial fan project — please do not sell it.
