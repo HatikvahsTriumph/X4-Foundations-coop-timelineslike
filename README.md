@@ -1,7 +1,7 @@
 # X4MP 0.2.6 — Co-op multiplayer mod for X4: Foundations
 
-> The goal: play co-op with a friend **scenario by scenario**, like the official *X4: Timelines* DLC.
-> Current version **0.2.6 (r66)**: two-player co-op is playable, starting with the scenario **"Break the Monopoly"** (196 ships).
+> The goal: play co-op with a friend scenario by scenario, like the official X4: Timelines DLC.
+> Current version **0.2.6 (r66)**: two-player co-op is playable, starting with the first co-op scenario (196 ships in a fleet battle).
 
 Unofficial fan project — not affiliated with, endorsed by or supported by Egosoft. Requires a legit copy of **X4: Foundations 9.00 (build 611726)** on both machines.
 
@@ -18,41 +18,40 @@ Unofficial fan project — not affiliated with, endorsed by or supported by Egos
    - `x4mp_native` — core: network + native logic + UI scripts
    - `x4native` — underlying native extension framework
    - `x4mp_test` — test-world scripts
-   - `x4mp_campaigns` — campaign scenarios
+   - `x4mp_campaigns` — campaign scenario
 3. **Both machines must install the exact same version.** Mixed versions drop packets.
 4. The pack contains an unsigned native DLL and scripts; antivirus software may flag them heuristically — allow them or whitelist the folder.
 
-## How to play together (Radmin LAN)
+## How to play together (Radmin LAN virtual LAN)
 
 Prerequisite: both machines can run X4: Foundations 9.00 and have the same X4MP 0.2.6 installed.
 
 ### 1. Join a virtual LAN
 
-Install **Radmin LAN**. One player **creates a network**, the other player **joins** it. Each machine then gets a virtual network IP (typically `26.x.x.x`).
-**The virtual IP of the player who created the network (the host) is the IP the client will enter in step 3.**
+Install **Radmin LAN** on both machines. One player **creates a network**, the other player **joins** it. Each machine then gets a virtual network IP (typically `26.x.x.x`).
+**The virtual IP of the player who created the network (the host) is the IP the client enters in step 3.**
 
 ### 2. Start the host
 
-In the pack, open the `tools` folder and run the one-click Radmin LAN helper script (a `.bat` that asks you to choose a role; most file names in the pack are in Chinese). Choose **1** (host).
+In the extracted pack, open the connection-scripts folder under `tools\` and run the one-click VPN `.bat`. It asks you to choose **1** (I am the host).
 The script writes the host config (`%TEMP%\X4MP\config.txt`: `mode=host`, `port=42069`) and launches X4 through Steam. Tell the client your virtual IP.
 
 ### 3. Start the client
 
-Run the same helper script, choose **2** (client) and enter the host's virtual IP.
+Run the same one-click VPN `.bat` → choose **2** (I am the client) → enter the host's virtual IP.
 The script writes the client config (`mode=client`, `address=<host IP>`, `port=42069`) and launches X4.
 
 ### 4. Start the scenario
 
-- **Host**: New Game → pick **`X4MP: Break the Monopoly`**
-- **Client**: New Game → pick **`X4MP: Break the Monopoly (Player 2)`**
+- **Host**: New Game → pick the X4MP co-op gamestart (the host entry).
+- **Client**: New Game → pick the matching second-player entry (the Player 2 variant of the same scenario).
 - Loading will hitch for a moment; **once the scene is built, you are connected.**
 
 ### Notes
 
 - Allow **UDP 42069** through Windows Firewall.
 - Use a new gamestart / test save, not your normal save.
-- Scenario titles are currently localized in-game: on both sides pick the X4MP scenario — the standard entry on the host, the player-2 entry on the client.
-- The pack also includes one-click scripts for Porthole (free Steam app 4963920) and local double-instance test scripts, both in the `tools` folder.
+- The pack also includes one-click scripts for Porthole (free Steam app 4963920) and local double-instance test scripts, both under `tools\`; see the usage-notes file in the connection-scripts folder.
 
 ### What you'll see once connected
 
@@ -142,7 +141,7 @@ X4MP-0.2.6/
     x4mp_native/    core native DLL + UI Lua (x4mp_bridge / x4mp_order_relay / x4mp_order_mirror)
     x4native/       underlying native extension framework
     x4mp_test/      test-world scripts
-    x4mp_campaigns/ campaign scenario (Break the Monopoly)
+    x4mp_campaigns/ campaign scenario
   source/           DLL source x4mp_native.cpp + build.bat
   tools/            connection scripts (Radmin LAN / Porthole one-click scripts), double-instance test, campaign editor
   docs/             documents (0.2.6 summary, known bug, experiment designs, ...)
@@ -165,7 +164,7 @@ X4MP-0.2.6/
   ```text
   C:\Users\<YourUserName>\Documents\Egosoft\X4\<SteamID>\x4native\x4mp_native\x4mp_native.log
   ```
-  `<SteamID>` is the numeric folder under `Documents\Egosoft\X4\` (your X4 player/profile ID, e.g. `470743685`).
+  `<SteamID>` is the numeric folder under `Documents\Egosoft\X4\` (your X4 player/profile number).
   Please send the log from the machine where the problem happened (the client log is especially useful; both sides' logs are best when host and client disagree), and mention which side you were (host / client) and roughly when it happened.
 
 ## Credits & License
